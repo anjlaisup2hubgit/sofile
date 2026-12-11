@@ -14,7 +14,7 @@ export function renderVideoPage(): HTMLElement {
   page.className = 'page';
   page.innerHTML = `<h1>Video Compressor</h1><p class="lead">Shrink a video to the size you want. Long videos work too — keep this tab open while it runs.</p>`;
 
-  const size = createSizeTarget(60);
+  const size = createSizeTarget(100);
   const sizeSettings = createSettings('Video size', size.fields);
 
   const subtitleMode = createSelect([
@@ -73,7 +73,7 @@ export function renderVideoPage(): HTMLElement {
 
       const step = subtitleMode.value === 'auto' ? 'Step 2 of 2: ' : '';
       status.progress(`${step}Compressing video…`, 0);
-      const targetBytes = size.targetBytes(video.size);
+      const targetBytes = size.targetBytes();
       const blob = await compressVideo(video, {
         targetBytes,
         subtitles,

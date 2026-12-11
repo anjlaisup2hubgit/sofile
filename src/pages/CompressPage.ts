@@ -18,7 +18,7 @@ export function renderCompressPage(): HTMLElement {
     { value: 'pdf', label: 'PDF' },
     { value: 'zip', label: 'Any files → one ZIP' },
   ]);
-  const size = createSizeTarget(60);
+  const size = createSizeTarget(1);
   const sizeFields = document.createElement('div');
   sizeFields.append(...size.fields);
   const settings = createSettings('Compression settings', [
@@ -66,7 +66,7 @@ export function renderCompressPage(): HTMLElement {
         const results = [];
         for (const [i, file] of files.entries()) {
           status.progress(`Compressing ${i + 1} of ${files.length}…`, i / files.length);
-          const blob = kind.value === 'pdf' ? await compressPdf(file) : await compressImage(file, size.targetBytes(file.size));
+          const blob = kind.value === 'pdf' ? await compressPdf(file) : await compressImage(file, size.targetBytes());
           const ext = blob.type.split('/')[1].replace('jpeg', 'jpg');
           results.push({ blob, name: renameExtension(file.name, ext), was: file.size });
         }
