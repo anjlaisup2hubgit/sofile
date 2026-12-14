@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Version 2: a stack of files, front one says "50" -->
-  <rect x="22" y="4" width="34" height="42" rx="6" fill="#c7d2fe" transform="rotate(12 39 25)"/>
-  <rect x="17" y="9" width="34" height="42" rx="6" fill="#a5b4fc" transform="rotate(5 34 30)"/>
-  <rect x="9" y="16" width="34" height="42" rx="6" fill="#6366f1"/>
-  <text x="26" y="44" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="800" fill="#fff">50</text>
+  <!-- A stack of files with folded corners, front one says "50" -->
+  <g transform="rotate(12 39 25)">
+    <path d="M28 4H46L56 14V40a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#c7d2fe"/>
+    <path d="M46 4v7a3 3 0 0 0 3 3h7z" fill="#eef2ff"/>
+  </g>
+  <g transform="rotate(5 34 30)">
+    <path d="M23 9H41L51 19V45a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6z" fill="#a5b4fc"/>
+    <path d="M41 9v7a3 3 0 0 0 3 3h7z" fill="#e0e7ff"/>
+  </g>
+  <path d="M15 16H33L43 26V52a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z" fill="#6366f1"/>
+  <path d="M33 16v7a3 3 0 0 0 3 3h7z" fill="#c7d2fe"/>
+  <text x="26" y="47" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="800" fill="#fff">50</text>
 </svg>
