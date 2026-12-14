@@ -17,7 +17,9 @@ function show() {
   const name = location.hash.replace('#', '');
   const page = pages[name] ?? renderHomePage;
   const app = document.getElementById('app')!;
-  app.replaceChildren(renderHeader(name), page());
+  // The front page has no header: its cards already link to every tool.
+  if (page === renderHomePage) app.replaceChildren(page());
+  else app.replaceChildren(renderHeader(name), page());
   window.scrollTo(0, 0);
 }
 

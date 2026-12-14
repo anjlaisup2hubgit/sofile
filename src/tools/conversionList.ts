@@ -21,11 +21,11 @@ export function conversionsFor(files: File[]): Conversion[] {
       eachFile('PNG', 'png', (f) => convertImage(f, 'image/png')),
       eachFile('JPG', 'jpg', (f) => convertImage(f, 'image/jpeg')),
       eachFile('WEBP', 'webp', (f) => convertImage(f, 'image/webp')),
-      { label: 'PDF (all pictures in one file)', run: async (fs) => [{ blob: await imagesToPdf(fs), name: renameExtension(fs[0].name, 'pdf') }] },
+      { label: 'PDF (one file)', run: async (fs) => [{ blob: await imagesToPdf(fs), name: renameExtension(fs[0].name, 'pdf') }] },
     ];
   }
   if (ext === 'pdf') {
-    return [{ label: 'One merged PDF (choose 2 or more PDFs)', run: async (fs) => [{ blob: await mergePdfs(fs), name: 'merged.pdf' }] }];
+    return [{ label: 'Merged PDF (2+ files)', run: async (fs) => [{ blob: await mergePdfs(fs), name: 'merged.pdf' }] }];
   }
   if (ext === 'docx') {
     return [

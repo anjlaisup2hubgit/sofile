@@ -12,23 +12,22 @@ import { renameExtension } from '../tools/renameExtension';
 export function renderVideoPage(): HTMLElement {
   const page = document.createElement('main');
   page.className = 'page';
-  page.innerHTML = `<h1>Video Compressor</h1><p class="lead">Shrink a video to the size you want. Long videos work too — keep this tab open while it runs.</p>`;
+  page.innerHTML = `<h1>Video Compressor</h1><p class="lead">Keep this tab open while it runs.</p>`;
 
   const size = createSizeTarget(100);
-  const sizeSettings = createSettings('Video size', size.fields);
+  const sizeSettings = createSettings('Size', size.fields);
 
   const subtitleMode = createSelect([
     { value: 'none', label: 'No subtitles' },
-    { value: 'upload', label: 'Upload my own' },
-    { value: 'auto', label: 'Make them automatically from speech' },
+    { value: 'upload', label: 'Upload file' },
+    { value: 'auto', label: 'Auto from speech' },
   ]);
   const subtitleFile = document.createElement('input');
   subtitleFile.type = 'file';
   subtitleFile.accept = '.srt,.vtt';
-  const uploadField = createField('Subtitle file', subtitleFile, 'Choose a .srt or .vtt file.');
-  const subtitleSettings = createSettings('Subtitle settings', [
-    createField('Add subtitles', subtitleMode,
-      'Subtitles are added as a track viewers can turn on or off. Automatic subtitles take extra time: about 5–30 minutes per hour of video, depending on your computer.'),
+  const uploadField = createField('File (.srt, .vtt)', subtitleFile);
+  const subtitleSettings = createSettings('Subtitles', [
+    createField('Source', subtitleMode, 'Viewers can turn them on or off. Auto adds 5–30 min per hour of video.'),
     uploadField,
   ]);
   subtitleMode.onchange = () => uploadField.classList.toggle('hidden', subtitleMode.value !== 'upload');
@@ -57,7 +56,7 @@ export function renderVideoPage(): HTMLElement {
   button.onclick = async () => {
     if (!video) return;
     if (subtitleMode.value === 'upload' && !subtitleFile.files?.[0]) {
-      status.error(new Error('Choose a subtitle file first, or pick "No subtitles".'));
+      status.error(new Error('Choose a subtitle file first.'));
       return;
     }
     const outName = renameExtension(video.name, 'mp4').replace(/\.mp4$/, '-compressed.mp4');
@@ -86,9 +85,9 @@ export function renderVideoPage(): HTMLElement {
       if (blob) status.result(blob, outName, video.size);
       else status.saved(outName, finalSize, video.size);
       if (finalSize >= video.size) {
-        status.note('This video was already well compressed, so it could not be made smaller. Keep your original.');
+        status.note('Already as small as it gets. Keep your original.');
       } else if (finalSize > targetBytes * 1.15) {
-        status.note('This video has lots of detail or motion, so it came out bigger than the target. Try a smaller target to shrink it more.');
+        status.note('Bigger than the target due to detail or motion. Try a smaller target.');
       }
       if (subtitleMode.value === 'auto' && subtitles) {
         status.result(new Blob([subtitles], { type: 'text/vtt' }), renameExtension(video.name, 'vtt'));

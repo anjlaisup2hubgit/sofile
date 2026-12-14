@@ -7,7 +7,7 @@ import { acceptedTypes, conversionsFor, type Conversion } from '../tools/convers
 export function renderConvertPage(): HTMLElement {
   const page = document.createElement('main');
   page.className = 'page';
-  page.innerHTML = `<h1>File Converter</h1><p class="lead">Change images, documents and spreadsheets to another type.</p>`;
+  page.innerHTML = `<h1>File Converter</h1><p class="lead">Change a file's type.</p>`;
 
   let files: File[] = [];
   let choices: Conversion[] = [];
@@ -35,7 +35,7 @@ export function renderConvertPage(): HTMLElement {
       select.replaceChildren(...choices.map((c, i) => new Option(c.label, String(i))));
       settingsSlot.replaceChildren(choices.length ? settings : '');
       button.disabled = choices.length === 0;
-      if (!choices.length) status.error(new Error('This file type cannot be converted yet.'));
+      if (!choices.length) status.error(new Error('This file type is not supported.'));
     },
   });
 

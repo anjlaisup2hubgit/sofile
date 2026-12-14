@@ -1,8 +1,8 @@
 // The first screen: big buttons leading to each tool.
 const tools = [
   { hash: 'convert', icon: '📄', title: 'Convert files', text: 'Images, PDFs, Word, Excel, CSV, JSON and Markdown.' },
-  { hash: 'compress', icon: '🗜️', title: 'Compress files', text: 'Shrink images and PDFs, or zip files together.' },
-  { hash: 'video', icon: '🎬', title: 'Compress videos', text: 'Pick a target size and add subtitles.' },
+  { hash: 'compress', icon: '🗜️', title: 'Compress files', text: 'Images, PDFs or ZIP.' },
+  { hash: 'video', icon: '🎬', title: 'Compress videos', text: 'Any size, with subtitles.' },
 ];
 
 export function renderHomePage(): HTMLElement {
@@ -10,7 +10,7 @@ export function renderHomePage(): HTMLElement {
   page.className = 'page';
   page.innerHTML = `
     <h1>Convert and compress files</h1>
-    <p class="lead">Everything runs in your browser — your files never leave your computer.</p>
+    <p class="lead">Files never leave your computer.</p>
     <div class="tiles">
       ${tools.map((t) => `<a class="tile" href="#${t.hash}"><div class="icon">${t.icon}</div><h3>${t.title}</h3><p>${t.text}</p></a>`).join('')}
     </div>`;

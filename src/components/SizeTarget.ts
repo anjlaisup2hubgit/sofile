@@ -17,4 +17,4 @@ export function createSizeTarget(startMb: number) {
   };
 }
 
-const help = 'The result will be about this size. Very small sizes make the picture blurrier.';
+const help = 'Smaller means blurrier.';

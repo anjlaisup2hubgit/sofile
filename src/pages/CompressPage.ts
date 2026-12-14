@@ -11,7 +11,7 @@ import { renameExtension } from '../tools/renameExtension';
 export function renderCompressPage(): HTMLElement {
   const page = document.createElement('main');
   page.className = 'page';
-  page.innerHTML = `<h1>File Compressor</h1><p class="lead">Make files smaller. For videos, use the <a href="#video">Video</a> tool.</p>`;
+  page.innerHTML = `<h1>File Compressor</h1><p class="lead">For videos, use <a href="#video">Video</a>.</p>`;
 
   const kind = createSelect([
     { value: 'image', label: 'Images (JPG, PNG, WEBP)' },
@@ -21,8 +21,8 @@ export function renderCompressPage(): HTMLElement {
   const size = createSizeTarget(1);
   const sizeFields = document.createElement('div');
   sizeFields.append(...size.fields);
-  const settings = createSettings('Compression settings', [
-    createField('What are you compressing?', kind, 'Pick ZIP to pack any kind of file into one smaller file.'),
+  const settings = createSettings('Settings', [
+    createField('File type', kind),
     sizeFields,
   ]);
 
@@ -38,7 +38,7 @@ export function renderCompressPage(): HTMLElement {
 
   const drop = createFileDrop({
     multiple: true,
-    hint: 'images, PDFs or any files to zip',
+    hint: 'any files',
     onFiles(picked) {
       files = picked;
       status.clear();
