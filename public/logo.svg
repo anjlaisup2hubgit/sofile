@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Version 2: a stack of files, front one says "50" -->
+  <rect x="22" y="4" width="34" height="42" rx="6" fill="#c7d2fe" transform="rotate(12 39 25)"/>
+  <rect x="17" y="9" width="34" height="42" rx="6" fill="#a5b4fc" transform="rotate(5 34 30)"/>
+  <rect x="9" y="16" width="34" height="42" rx="6" fill="#6366f1"/>
+  <text x="26" y="44" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="800" fill="#fff">50</text>
+</svg>
